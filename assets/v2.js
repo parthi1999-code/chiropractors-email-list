@@ -8,6 +8,12 @@
     window.lenis = lenis;
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
   }
+  // Loading screen: hold scrolling and the hero's reveals until the curtain lifts (see loader_body in the generator)
+  function whenShown(fn) {
+    if (document.documentElement.classList.contains('ifx-hold')) document.addEventListener('ifx:reveal', fn, { once: true });
+    else fn();
+  }
+  if (lenis && document.documentElement.classList.contains('ifx-hold')) { lenis.stop(); whenShown(function () { lenis.start(); }); }
   var hdr = document.getElementById('hdr');
   var burger = hdr.querySelector('.burger');
 
@@ -53,13 +59,15 @@
 
   // Reveal on scroll
   var rv = [].slice.call(document.querySelectorAll('.rv'));
-  if (reduce || !hasIO) rv.forEach(function (el) { el.classList.add('in'); });
-  else {
-    var rio = new IntersectionObserver(function (es) {
-      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    rv.forEach(function (el) { rio.observe(el); });
-  }
+  whenShown(function () {
+    if (reduce || !hasIO) rv.forEach(function (el) { el.classList.add('in'); });
+    else {
+      var rio = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      rv.forEach(function (el) { rio.observe(el); });
+    }
+  });
 
   // Count-up numbers
   var nums = [].slice.call(document.querySelectorAll('[data-count]'));
@@ -75,10 +83,12 @@
   }
   if (!reduce && hasIO) {
     nums.forEach(function (el) { el.textContent = '0'; });
-    var cio = new IntersectionObserver(function (es) {
-      es.forEach(function (en) { if (en.isIntersecting) { countUp(en.target); cio.unobserve(en.target); } });
-    }, { threshold: .4 });
-    nums.forEach(function (el) { cio.observe(el); });
+    whenShown(function () {
+      var cio = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) { countUp(en.target); cio.unobserve(en.target); } });
+      }, { threshold: .4 });
+      nums.forEach(function (el) { cio.observe(el); });
+    });
   }
 
   // Platform: sticky list scrollspy
@@ -223,7 +233,7 @@
   var rmap = document.querySelector('.rmap');
   if (rmap) {
     if (reduce || !hasIO) rmap.classList.add('in');
-    else new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { rmap.classList.add('in'); o.disconnect(); } }, { threshold: .35 }).observe(rmap);
+    else whenShown(function () { new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { rmap.classList.add('in'); o.disconnect(); } }, { threshold: .35 }).observe(rmap); });
   }
 })();
 

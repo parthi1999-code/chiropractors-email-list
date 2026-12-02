@@ -1265,3 +1265,31 @@ svg.i{width:18px;height:18px;flex:none}
   .dd-panel.data .dd-hc .dd-grid{grid-template-columns:repeat(2,max-content);column-gap:20px}
 }
 @media (min-width:1025px) and (max-width:1279px){.dd-panel.data > .dd-col{padding:0 16px}}
+/* ===== Loading screen (first page view per visit; see loader_body() in the generator) ===== */
+.ldr{display:none}
+html.ifx-ldr .ldr{display:flex;position:fixed;inset:0;z-index:3000;flex-direction:column;align-items:center;justify-content:center;background:#f4f6fa;overflow:hidden;animation:ldrFail .01s 8s forwards}
+@keyframes ldrFail{to{visibility:hidden;opacity:0}}
+.ldr-pat{position:absolute;inset:-8%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='132'%3E%3Crect x='14' y='14' width='104' height='104' rx='28' fill='none' stroke='%23d9e0eb' stroke-width='1.2'/%3E%3C/svg%3E") center/132px 132px;-webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 20%,transparent 72%);mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 20%,transparent 72%);animation:ldrZoom 2.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ldrZoom{from{opacity:0;transform:scale(1.16)}to{opacity:1;transform:none}}
+.ldr-stage{position:relative;width:124px;height:124px}
+.ldr-tile{position:absolute;inset:0;border-radius:34px;background:#fff;box-shadow:0 26px 60px -26px rgba(15,29,69,.38),0 0 0 1px rgba(15,29,69,.06);display:flex;align-items:center;justify-content:center;animation:ldrPop .75s cubic-bezier(.34,1.56,.64,1) .08s both}
+.ldr-tile img{width:64px;height:auto;display:block}
+@keyframes ldrPop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+.ldr-ring{position:absolute;inset:0;border-radius:34px;border:1.5px solid rgba(0,117,255,.4);opacity:0;animation:ldrRing 2.4s cubic-bezier(.22,.61,.36,1) .35s infinite}
+.ldr-ring.r2{animation-delay:1.15s}.ldr-ring.r3{animation-delay:1.95s}
+@keyframes ldrRing{0%{inset:0;border-radius:34px;opacity:.9}100%{inset:-118px;border-radius:84px;opacity:0}}
+.ldr-meta{width:216px;margin-top:78px;animation:ldrMeta .6s cubic-bezier(.2,.7,.2,1) .25s both}
+@keyframes ldrMeta{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ldr-bar{position:relative;height:3px;border-radius:3px;background:#e2e8f2;overflow:hidden}
+.ldr-bar i{position:absolute;inset:0;border-radius:3px;background:linear-gradient(90deg,#0075ff,#02a1e9 62%,#fb6414);transform-origin:0 50%;transform:scaleX(0)}
+.ldr-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font:600 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7a849c}
+.ldr-pct{letter-spacing:.04em;color:#0f1d45;font-variant-numeric:tabular-nums}
+html.ifx-ldr-out .ldr{animation:ldrOut .85s cubic-bezier(.76,0,.24,1) forwards;pointer-events:none}
+@keyframes ldrOut{to{transform:translate3d(0,-100%,0);border-radius:0 0 50% 50%/0 0 150px 150px}}
+html.ifx-ldr-out .ldr-stage,html.ifx-ldr-out .ldr-meta{animation:ldrLift .5s cubic-bezier(.55,0,.75,.2) forwards}
+@keyframes ldrLift{to{opacity:0;transform:translateY(-48px)}}
+/* hold the first section's own entrance animations until the curtain lifts, then settle it in */
+html.ifx-hold main>:first-child,html.ifx-hold main>:first-child *,html.ifx-hold main>:first-child *::before,html.ifx-hold main>:first-child *::after{animation-play-state:paused!important}
+html.ifx-ldr-out main>:first-child{animation:ldrHero 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ldrHero{from{transform:translateY(46px)}to{transform:none}}
+@media (max-width:734px){.ldr-stage{width:104px;height:104px}.ldr-tile,.ldr-ring{border-radius:28px}.ldr-tile img{width:54px}.ldr-meta{width:184px;margin-top:64px}}

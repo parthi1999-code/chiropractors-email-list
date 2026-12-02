@@ -6,6 +6,9 @@
   var cards = [].slice.call(deck.querySelectorAll('.dk'));
   var HOLD = [4200, 4600, 4200, 4400], SWAP = 950;
   var order = cards.slice(), timer = null, visible = true;
+  // wait for the loading screen (if any) to lift before the first card swap
+  var held = document.documentElement.classList.contains('ifx-hold');
+  if (held) document.addEventListener('ifx:reveal', function () { held = false; schedule(); }, { once: true });
 
   function place() {
     order.forEach(function (c, i) { c.classList.remove('p0', 'p1', 'p2', 'p3'); c.classList.add('p' + i); });
@@ -26,7 +29,7 @@
   }
   function schedule() {
     clearTimeout(timer);
-    if (!visible || document.hidden) return;
+    if (held || !visible || document.hidden) return;
     timer = setTimeout(next, HOLD[cards.indexOf(order[0])] || 4200);
   }
 

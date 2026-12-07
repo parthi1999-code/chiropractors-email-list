@@ -4,7 +4,7 @@
   // Smooth (eased) scrolling for mouse wheel and anchor links; touch keeps native scrolling
   var lenis = null;
   if (!reduce && window.Lenis) {
-    lenis = new window.Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true, anchors: { offset: -96 } });
+    lenis = new window.Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true, anchors: { offset: window.matchMedia('(max-width: 734px)').matches ? -128 : window.matchMedia('(max-width: 1024px)').matches ? -140 : -96 } });
     window.lenis = lenis;
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
   }
@@ -17,7 +17,7 @@
   var hdr = document.getElementById('hdr');
   var burger = hdr.querySelector('.burger');
 
-  // Header: full-width white bar; it gains a soft shadow once the page scrolls
+  // Header: full-width white bar with the links in a centred capsule; it gains a soft shadow once the page scrolls
   function onScroll() { hdr.classList.toggle('scrolled', window.scrollY > 24); }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -36,7 +36,9 @@
   // Dropdowns: hover on desktop, click/tap anywhere, Escape/outside closes
   var dds = [].slice.call(hdr.querySelectorAll('.dd'));
   var hoverable = window.matchMedia('(hover: hover) and (min-width: 1025px)');
-  function setDD(dd, open) { dd.classList.toggle('open', open); dd.querySelector('button').setAttribute('aria-expanded', open); }
+  // On tablets and phones an open menu sits over a dimmed page; tapping the dim closes it (outside click)
+  var dim = document.createElement('div'); dim.className = 'hdr-dim'; dim.setAttribute('aria-hidden', 'true'); document.body.appendChild(dim);
+  function setDD(dd, open) { dd.classList.toggle('open', open); dd.querySelector('button').setAttribute('aria-expanded', open); dim.classList.toggle('on', !!hdr.querySelector('.dd.open')); }
   function closeAll(except) { dds.forEach(function (d) { if (d !== except) setDD(d, false); }); }
   dds.forEach(function (dd) {
     var btn = dd.querySelector('button'), t, hoverAt = 0;

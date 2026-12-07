@@ -132,7 +132,8 @@
 .ab-tk{width:14px;height:14px}
 
 /* header: mark the current page */
-.nav > a[aria-current="page"]{background:#f2f5fa}
+/* the current-page pill now comes from the shared header styles in v2.css */
+@media (max-width:1024px){.ab-sc{top:calc(136px + var(--i) * 22px)}}
 
 /* ---------- responsive ---------- */
 @media (max-width:1024px){
@@ -164,7 +165,7 @@
   .ab-fact{width:190px;min-height:132px}
   .ab-fact .v{font-size:42px}
   .ab-disc-g,.ab-vals,.ab-why-g,.ab-mv{grid-template-columns:minmax(0,1fr)}
-  .ab-sc{top:calc(84px + var(--i) * 14px)}
+  .ab-sc{top:calc(134px + var(--i) * 14px)}
   .ab-sc-in{padding:26px 20px}
   .ab-mv-card{padding:26px}
   .ab-svc{grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start}

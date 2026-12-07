@@ -1384,3 +1384,84 @@ html.ifx-hold main>:first-child,html.ifx-hold main>:first-child *,html.ifx-hold 
   .sk-c .sk-hero{padding-top:54px}
   .sk-a .sk-hero{padding-top:52px}
 }
+
+/* ===== Header option D: the four links sit in a centred grey capsule; the hovered link, open menu
+   or current section gets a white pill. Contact Us becomes a text link. On tablets and phones the
+   links become a row of chips under the bar and Services / Data open as a sheet below it. ===== */
+.btn-login{border-color:transparent;padding:0 14px}
+.btn-login:hover{background:#f2f5fa}
+.hdr-dim{display:none;position:fixed;inset:0;z-index:59;background:rgba(5,11,34,.45);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.hdr-dim.on{opacity:1;visibility:visible}
+@media (min-width:1025px){
+  .hdr-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+  .hdr-in > .logo{justify-self:start}
+  .hdr-in > .vsep{display:none}
+  .hdr-cta{justify-self:end;margin-left:0}
+  .nav{gap:2px;padding:4px;background:#f2f5fa;border:1px solid #e3e9f3;border-radius:12px}
+  .nav > a,.dd > button{min-height:40px;padding:8px 15px;border-radius:9px;font-weight:500;color:#1b2540;transition:background-color .2s,color .2s,box-shadow .2s}
+  .nav > a:hover,.dd > button:hover,.dd.open > button,.nav > a[aria-current="page"],.dd[data-on] > button{background:#fff;color:#0a2b68;box-shadow:0 1px 3px rgba(15,29,69,.16),0 0 0 1px rgba(15,29,69,.04)}
+  /* both menus open centred under the bar, 10px below it */
+  .nav > .dd{position:static}
+  .dd-panel.svc{left:50%;margin-left:-410px;top:calc(100% + 10px)}
+  .nav .dd-panel::before{height:34px}
+}
+@media (max-width:1024px){
+  .hdr-cta .burger{display:none}
+  .hdr .nav{display:flex;position:absolute;left:0;right:0;top:100%;height:50px;align-items:center;gap:6px;padding:0 24px;background:#fff;border-top:1px solid #eef1f6;box-shadow:0 1px 0 rgba(15,29,69,.08)}
+  .hdr.scrolled .nav{box-shadow:0 1px 0 rgba(15,29,69,.08),0 12px 30px -18px rgba(5,11,34,.4)}
+  .hdr .nav > a,.hdr .dd > button{min-height:34px;padding:0 13px;border-radius:999px;font-size:14px;font-weight:500;color:#1b2540;background:#f2f5fa;border:1px solid #e3e9f3;gap:5px;white-space:nowrap}
+  .hdr .dd > button svg{width:12px;height:12px}
+  .hdr .nav > a[aria-current="page"],.hdr .dd[data-on] > button,.hdr .dd.open > button{background:#0a2b68;border-color:#0a2b68;color:#fff}
+  .hdr .nav .dd{position:static}
+  .hdr .nav .dd-panel{top:100%;left:0;right:0;width:auto;min-height:0;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow:auto;overscroll-behavior:contain;margin:0;border-radius:0 0 18px 18px;padding:14px 16px 18px;transform:translateY(-6px);box-shadow:0 30px 60px -24px rgba(5,11,34,.55)}
+  .hdr .nav .dd.open .dd-panel{transform:none}
+  @media (min-width:735px){.hdr .nav .dd-panel{padding:16px 24px 20px}}
+  .hdr .nav .dd-panel::before{display:none}
+  .hdr .nav .dd-panel.wide,.hdr .nav .dd-panel.svc{display:block}
+  .hdr .nav .dd-grid{grid-template-columns:1fr}
+  .hdr .nav .dd-panel.wide > div + div{margin-top:16px}
+  .hdr .nav .dd-panel.data .dd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hdr-dim{display:block}
+  /* the chip row adds 50px to the fixed header */
+  main{padding-top:50px}
+  html{scroll-padding-top:140px}
+  .plat-nav,.uc-tabs{top:126px}
+  .pcard,.pg-card[id]{scroll-margin-top:140px}
+}
+@media (max-width:734px){
+  .hdr .nav{padding:0 16px}
+  html{scroll-padding-top:128px}
+  .plat-nav,.uc-tabs{top:114px}
+  .pcard,.pg-card[id]{scroll-margin-top:128px}
+}
+@media (max-width:560px){.hdr .nav .dd-panel.data .dd-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:379px){
+  .hdr .nav{gap:4px;padding:0 12px}
+  .hdr .nav > a,.hdr .dd > button{padding:0 10px;font-size:13.5px}
+}
+@media (max-width:339px){.hdr .nav > a,.hdr .dd > button{padding:0 8px;font-size:13px}}
+/* loading skeleton follows the new bar */
+.sk-hd{position:relative}
+.sk-cta .sb:first-child{width:105px}
+@media (min-width:1025px){
+  .sk-nav{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);gap:2px;padding:4px;background:#f7f9fc;border:1px solid #e8edf5;border-radius:12px}
+  .sk-nav .sb{height:40px;border-radius:9px}
+  .sk-nav .sb:nth-child(1){width:110px}.sk-nav .sb:nth-child(2){width:80px}.sk-nav .sb:nth-child(3){width:64px}.sk-nav .sb:nth-child(4){width:96px}
+}
+@media (max-width:1024px){
+  .sk-nav{display:flex;position:absolute;left:0;right:0;top:100%;height:50px;align-items:center;gap:6px;padding:0 24px;background:#fff;border-top:1px solid #eef1f6;box-shadow:0 1px 0 rgba(15,29,69,.08)}
+  .sk-nav .sb{height:34px;border-radius:17px}
+  .sk-nav .sb:nth-child(1){width:96px}.sk-nav .sb:nth-child(2){width:70px}.sk-nav .sb:nth-child(3){width:58px}.sk-nav .sb:nth-child(4){width:86px}
+  .sk-cta .sb:first-child{width:149px}
+  .sk-cta .sb:last-child{display:none}
+  .sk-h .sk-hero{padding-top:155px}
+  .sk-c .sk-hero{padding-top:124px}
+  .sk-a .sk-hero{padding-top:126px}
+}
+@media (max-width:734px){
+  .sk-nav{padding:0 16px}
+  .sk-cta .sb:first-child{width:140px}
+  .sk-h .sk-hero{padding-top:96px}
+  .sk-c .sk-hero{padding-top:104px}
+  .sk-a .sk-hero{padding-top:102px}
+}

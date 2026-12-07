@@ -132,7 +132,7 @@
 .ab-tk{width:14px;height:14px}
 
 /* header: mark the current page */
-.nav > a[aria-current="page"]{background:rgba(255,255,255,.1)}
+.nav > a[aria-current="page"]{background:#f2f5fa}
 
 /* ---------- responsive ---------- */
 @media (max-width:1024px){

@@ -377,7 +377,8 @@ a:hover .bl-more svg{transform:translateX(3px)}
 .pg-prog em{font-style:normal;font-family:var(--display);font-size:15px;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.pg-prog b{animation:none}}
 /* light-hero pages (articles): keep the header solid so the nav stays readable */
-body.page-light .hdr{background:rgba(10,30,80,.97);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+body.page-light .hdr{background:none;box-shadow:none}
+body.page-light .hdr-in{box-shadow:0 14px 34px -16px rgba(5,11,34,.32),0 0 0 1px rgba(15,29,69,.07)}
 .bl-card .bl-meta span:nth-child(4),.bl-card .bl-meta span:nth-child(5){display:none}
 .ar-body td p,.ar-body th p{margin:0}
 .ls-check.warn svg{color:var(--accent)}

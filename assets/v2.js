@@ -4,7 +4,7 @@
   // Smooth (eased) scrolling for mouse wheel and anchor links; touch keeps native scrolling
   var lenis = null;
   if (!reduce && window.Lenis) {
-    lenis = new window.Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true, anchors: { offset: -84 } });
+    lenis = new window.Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true, anchors: { offset: -104 } });
     window.lenis = lenis;
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
   }
@@ -17,7 +17,7 @@
   var hdr = document.getElementById('hdr');
   var burger = hdr.querySelector('.burger');
 
-  // Header: transparent over hero, solid once scrolled
+  // Header: white floating bar; it moves up and gains a shadow once the page scrolls
   function onScroll() { hdr.classList.toggle('scrolled', window.scrollY > 24); }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -300,6 +300,6 @@
       var copy = svg.cloneNode(true); copy.setAttribute('aria-hidden', 'true');
       track.appendChild(copy);
     }
-    if (btn.classList.contains('btn-cream') && (btn.closest('.hdr') || isDark(btn))) btn.classList.add('on-dark');
+    if (btn.classList.contains('btn-cream') && isDark(btn)) btn.classList.add('on-dark');
   });
 })();
